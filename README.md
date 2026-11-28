@@ -109,6 +109,28 @@ Centralized offsite registry of all repositories, frameworks, and architecture s
 
 ---
 
+## 2b. BlackyAgent — Mandatory Development Rules
+
+> [!IMPORTANT]
+> These rules apply to **every development task on BlackyAgent** in every session, without exception.
+
+1. **Inspect before modifying** — Always read the actual existing source code before making any change.
+2. **Reuse, never duplicate** — Use existing modules and functions. Never create parallel implementations of the same logic.
+3. **Preserve working functionality** — Do not remove or disable anything currently working.
+4. **No full rewrites** — Never replace the entire project or a module with a simplified stub or skeleton.
+5. **Local AI only** — All AI processing runs through Ollama. Never add cloud API calls or fallbacks.
+6. **Preserve all execution modes** — Changes must remain compatible with all existing launcher modes (`1.txt`–`4.txt`).
+7. **Incremental changes** — Make changes in small, testable stages; never batch unrelated modifications.
+8. **Test after each stage** — Run the relevant existing tests after every change before moving to the next.
+9. **Regression tests required** — Add a regression test for every new feature or bug fix.
+10. **No premature completion claims** — Do not report a feature as done unless it is implemented, tested, and verified.
+11. **Document every file touched** — Add or update docstrings/comments in every modified or newly created file.
+12. **Explain conflicts first** — If a requirement conflicts with the existing architecture, state the conflict explicitly before making any destructive change.
+13. **No fake responses** — Never use hardcoded success responses, mock statistics, or simulated memory data.
+14. **Git checkpoint before major changes** — Create a working backup or Git commit before any substantial modification.
+
+---
+
 ## 3. Project-Scoped Repositories: BloodOcean
 
 > [!IMPORTANT]
