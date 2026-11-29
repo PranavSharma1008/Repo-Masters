@@ -40,6 +40,13 @@ Centralized offsite registry of all repositories, frameworks, and architecture s
 - **Category**: Desktop Assistant (macOS Native)
 - **Directives**: Dedicated strictly to macOS. Option/Fn push-to-talk voice, local Ollama function calling, deterministic fast-path routing, and compact floating companion window.
 
+### sat_blacky (Windows Native BlackyAgent)
+- **Scope**: `BlackyAgent`
+- **Repository**: https://github.com/PranavSharma1008/sat_blacky.git
+- **Local Location**: `D:\sat_blacky-main\sat_blacky-main`
+- **Category**: Desktop Assistant (Windows Native)
+- **Directives**: Windows native autonomous desktop assistant with Alt push-to-talk voice, local Ollama function calling (VRAM-aware `qwen2.5:3b`/`qwen3.5:4b`), Screen Companion mode, autonomous MCQ solver (full completion mode), and WhatsApp automation.
+
 ### Browser-Use
 - **Scope**: `BlackyAgent` (Web Automation Subsystem)
 - **Repository**: https://github.com/browser-use/browser-use
