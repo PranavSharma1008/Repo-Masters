@@ -26,6 +26,72 @@ Centralized offsite registry of all repositories, frameworks, and architecture s
   - Keeps agent memory resilient against local data loss or session resets.
   - Automatically commits and pushes new entries whenever added.
 
+### Graphify
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/Graphify-Labs/graphify.git
+- **Local Location**: `~/.gemini/references/graphify`
+- **Category**: Codebase Knowledge Graph & Token-Saving Assistant Skill
+- **Directives**:
+  - Maps codebases, documentation, PDFs, images, and audio into persistent queryable knowledge graphs with god nodes, community detection (Leiden), and explicit/inferred edges.
+  - Token-saver: Query the graph directly (`graphify query "<question>"`, `graphify path "<A>" "<B>"`, `graphify explain "<concept>"`, `graphify section "<heading>"`) rather than reading full files or dumping broad search/grep outputs into LLM context.
+  - Automatically updates via local AST (tree-sitter) upon code modifications with zero API cost (`graphify update .`).
+  - Universal Agent Support: Integrates across Google Antigravity, Gemini CLI, Claude Code, Cursor, Codex, OpenCode, Kilo, and VS Code Copilot.
+  - Global Skill Installation: Installed in `~/.gemini/skills/graphify` and `~/.gemini/config/skills/graphify`.
+
+### AgentMemory
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/rohitg00/agentmemory.git
+- **Local Location**: `~/.gemini/references/agentmemory`
+- **Category**: Persistent Memory Layer & MCP Engine
+- **Directives**:
+  - 4-tier persistent memory consolidation (working, episodic, semantic, procedural) using hybrid BM25, dense vector search, and knowledge graph traversal.
+  - Skills: `remember`, `recall`, `lesson`, `forget`, `handoff`, `recap`, `memory-discipline`.
+
+### Scientific Agent Skills
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/K-Dense-AI/scientific-agent-skills.git
+- **Local Location**: `~/.gemini/references/scientific-agent-skills`
+- **Category**: AI Scientist & Computational Research Toolset
+- **Directives**:
+  - 170+ validated computational biology, chemistry, genomics, and clinical modeling skills (RDKit, AutoDock, DESeq2, QIIME2, BIDS, Arbor).
+  - Skill: `scientific-skills` for research workflows and pipeline design.
+
+### Diagram Design
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/cathrynlavery/diagram-design.git
+- **Local Location**: `~/.gemini/references/diagram-design`
+- **Category**: Editorial Architecture & Technical Visuals
+- **Directives**:
+  - Editorial design system for technical diagrams across 52 layout types with sharp 1px hairline borders, 4px grid, and zero drop shadows.
+  - Skill: `diagram-design` for publication-ready visual artifacts.
+
+### Anthropic Cybersecurity Skills
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+- **Local Location**: `~/.gemini/references/cybersecurity-skills`
+- **Category**: MITRE & NIST Mapped Security Knowledge
+- **Directives**:
+  - 818+ cybersecurity skills mapped to MITRE ATT&CK, NIST CSF 2.0, D3FEND, and MITRE ATLAS.
+  - Skill: `cybersecurity` for red-team analysis, DFIR, malware triage, and compliance.
+
+### Awesome Harness Engineering
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/ai-boost/awesome-harness-engineering.git
+- **Local Location**: `~/.gemini/references/awesome-harness-engineering`
+- **Category**: Agent Runtime Architecture
+- **Directives**:
+  - Architectural blueprints for autonomous agents: maker-checker validation loops, planning-execution isolation, tool permission gates, and eval suites.
+  - Skill: `harness-engineering` for reliable multi-agent system design.
+
+### OpenViking
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/volcengine/OpenViking.git
+- **Local Location**: `~/.gemini/references/openviking`
+- **Category**: Context Database & Virtual Filesystem
+- **Directives**:
+  - Unified virtual filesystem context paradigm (`viking://`) organizing agent memory, sessions, and skills hierarchically.
+  - Skills: `openviking-memory`, `openviking-skills`, `ov-experience-memory`, `ov-kanban`, `ov-resources`.
+
 ---
 
 ## 2. Project-Scoped Repositories: BlackyAgent
