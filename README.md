@@ -4,33 +4,59 @@ Centralized offsite registry of all repositories, frameworks, and architecture s
 
 ---
 
+## 🔍 Automatic Project Detection Engine (For Any New Project)
+
+When you create or open any new project, Repo-Masters automatically identifies the project's domain archetype, detects its tech stack, and activates only the relevant repositories while strictly excluding unrelated ones (preventing agent bleed-over).
+
+### 1. Run the Detection Tool on Any Project
+```bash
+# Analyze any project directory and view active/excluded tools
+python3 ~/.gemini/references/Repo-Masters/detect.py /path/to/new-project
+
+# Automatically initialize or update MEMORY.md with the detected scope
+python3 ~/.gemini/references/Repo-Masters/detect.py /path/to/new-project --init-memory
+
+# Output machine-readable JSON for agents and pipelines
+python3 ~/.gemini/references/Repo-Masters/detect.py /path/to/new-project --json
+```
+
+### 2. How Domain Archetypes Are Detected
+| Domain Archetype | Detected Manifests & Markers | Active Repositories | Strictly Excluded Repositories | Live Example |
+| :--- | :--- | :--- | :--- | :--- |
+| **Full-Stack Web & DBMS** | `package.json`, React, Express, MongoDB, Tailwind, Vite, Django, FastAPI web | Universal Tools + `Cybersecurity Skills` | ❌ All desktop AI, vision, & voice agent repos | **BloodOcean** |
+| **Autonomous Desktop AI Assistant** | Ollama, `SpeechRecognition`, Faster-Whisper, Piper, GUI automation, `smolagents` | Universal Tools + Screen Grounding + Audio + Agent Loops + Context Layers | ❌ None (On-demand web & scientific tools) | **BlackyAgent** |
+| **Computational Science** | RDKit, BioPython, DESeq2, QIIME2, molecular modeling, BIDS | Universal Tools + `Scientific Agent Skills` | ❌ Desktop AI agent repos | Scientific research tasks |
+| **CLI / Core Library** | `setup.py`, `Cargo.toml`, `go.mod`, Click, Argparse, zero agent/web markers | Universal Tools (`Unslop`, `Graphify`, `Diagram Design`, `Repo-Masters`) | ❌ All domain-specific repos | Tools & packages |
+
+---
+
 ## Project-to-Repository Mapping Matrix
 
-| Repository / Tool | Category / Domain | BloodOcean (MERN Web) | BlackyAgent (Desktop AI) | Core Function |
-| :--- | :--- | :---: | :---: | :--- |
-| **Unslop** | Universal Writing Standard | ✅ Active | ✅ Active | Eliminates AI writing patterns, corporate filler, and conversational fluff |
-| **Repo-Masters** | Universal Vault & Registry | ✅ Active | ✅ Active | Central Git-backed persistence for repositories, rules, and recovery scripts |
-| **Graphify** | Universal Code Analysis | ✅ Active | ✅ Active | AST codebase knowledge graph; queries structure to minimize context tokens |
-| **Diagram Design** | Universal Architecture | ✅ Active | ✅ Active | 52 editorial layout types for ER models, flowcharts, and system designs |
-| **Cybersecurity Skills** | Web Security & Auditing | ✅ Active | ⚙️ On-Demand | Web security audits, JWT hardening, OWASP protection, rate-limiting checks |
-| **Blacky / BlackyAgent** | Core Project (macOS) | ❌ Excluded | ✅ Core | macOS native desktop assistant with local Ollama and push-to-talk |
-| **sat_blacky** | Core Project (Windows) | ❌ Excluded | ✅ Core | Windows native assistant with MCQ solver, WhatsApp, and Ollama tool calls |
-| **OmniParser** | Screen Vision Grounding | ❌ Excluded | ✅ Active | Screen bounding-box parser for UI icons and text coordinates |
-| **ShowUI** | GUI Vision-Language Model | ❌ Excluded | ✅ Active | Vision-language model for desktop UI grounding and click navigation |
-| **Computer-Use Demo** | OS Action Execution | ❌ Excluded | ✅ Active | Reference patterns for mouse/keyboard loops and execution safety gates |
-| **Browser-Use** | Web Automation Agent | ❌ Excluded | ✅ Active | Autonomous browser agent for DOM pruning and coordinate clicking |
-| **Faster-Whisper** | Local Audio / STT | ❌ Excluded | ✅ Active | Fast local Speech-to-Text on Apple Silicon M2 via CTranslate2 |
-| **RealtimeSTT** | Local Audio / STT | ❌ Excluded | ✅ Active | Low-latency voice streaming with Voice Activity Detection (VAD) |
-| **Piper** | Local Speech / TTS | ❌ Excluded | ✅ Active | Fast local neural speech synthesis with zero cloud latency |
-| **Smolagents** | Code-as-Action Agent | ❌ Excluded | ✅ Active | Python execution tool loop optimized for small local LLMs (`qwen3.5:4b`) |
-| **Awesome Harness Engineering** | Agent Harness Patterns | ❌ Excluded | ✅ Active | Maker-checker validation loops, autonomy gates, and eval suites |
-| **Awesome LLM Apps** | Agent Design Catalog | ❌ Excluded | ✅ Active | 100+ production agent templates and RAG architectures |
-| **Agent Memory** | Persistent Memory Layer | ❌ Excluded | ✅ Active | 4-tier persistent memory consolidation (BM25, vector, graph) |
-| **OpenViking** | Context Virtual FS | ❌ Excluded | ✅ Active | Hierarchical `viking://` virtual filesystem context management |
-| **Mem0** | Adaptive Memory Engine | ❌ Excluded | ✅ Active | Long-term user preference and session entity extraction |
-| **Letta** | Hierarchical Context | ❌ Excluded | ✅ Active | OS-style memory management separating working context from disk |
-| **Rumps** | macOS Desktop UI | ❌ Excluded | ✅ Active | Cocoa NSStatusBar wrapper for menu bar companion and status |
-| **Scientific Agent Skills** | Computational Science | ❌ Excluded | ❌ Excluded | RDKit, AutoDock, DESeq2 (specialized scientific research tasks only) |
+| Repository / Tool | Category / Domain | BloodOcean (MERN Web) | BlackyAgent (Desktop AI) | Auto-Detection Trigger (New Projects) | Core Function |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **Unslop** | Universal Writing Standard | ✅ Active | ✅ Active | **Always Active** (All projects) | Eliminates AI writing patterns, corporate filler, and conversational fluff |
+| **Repo-Masters** | Universal Vault & Registry | ✅ Active | ✅ Active | **Always Active** (All projects) | Central Git-backed persistence for repositories, rules, and recovery scripts |
+| **Graphify** | Universal Code Analysis | ✅ Active | ✅ Active | **Always Active** (All projects) | AST codebase knowledge graph; queries structure to minimize context tokens |
+| **Diagram Design** | Universal Architecture | ✅ Active | ✅ Active | **Always Active** (All projects) | 52 editorial layout types for ER models, flowcharts, and system designs |
+| **Cybersecurity Skills** | Web Security & Auditing | ✅ Active | ⚙️ On-Demand | Detected web server, auth, JWT, or database manifests | Web security audits, JWT hardening, OWASP protection, rate-limiting checks |
+| **Blacky / BlackyAgent** | Core Project (macOS) | ❌ Excluded | ✅ Core | Target workspace is BlackyAgent macOS | macOS native desktop assistant with local Ollama and push-to-talk |
+| **sat_blacky** | Core Project (Windows) | ❌ Excluded | ✅ Core | Target workspace is sat_blacky Windows | Windows native assistant with MCQ solver, WhatsApp, and Ollama tool calls |
+| **OmniParser** | Screen Vision Grounding | ❌ Excluded | ✅ Active | Detected desktop assistant / screen automation requirement | Screen bounding-box parser for UI icons and text coordinates |
+| **ShowUI** | GUI Vision-Language Model | ❌ Excluded | ✅ Active | Detected desktop UI vision navigation requirement | Vision-language model for desktop UI grounding and click navigation |
+| **Computer-Use Demo** | OS Action Execution | ❌ Excluded | ✅ Active | Detected desktop OS mouse/keyboard automation | Reference patterns for mouse/keyboard loops and execution safety gates |
+| **Browser-Use** | Web Automation Agent | ❌ Excluded | ✅ Active | Detected autonomous web navigation or browser agent task | Autonomous browser agent for DOM pruning and coordinate clicking |
+| **Faster-Whisper** | Local Audio / STT | ❌ Excluded | ✅ Active | Detected speech input / audio streaming requirement | Fast local Speech-to-Text on Apple Silicon M2 via CTranslate2 |
+| **RealtimeSTT** | Local Audio / STT | ❌ Excluded | ✅ Active | Detected push-to-talk / live mic audio requirement | Low-latency voice streaming with Voice Activity Detection (VAD) |
+| **Piper** | Local Speech / TTS | ❌ Excluded | ✅ Active | Detected spoken audio response requirement | Fast local neural speech synthesis with zero cloud latency |
+| **Smolagents** | Code-as-Action Agent | ❌ Excluded | ✅ Active | Detected local LLM tool-calling loop requirement | Python execution tool loop optimized for small local LLMs (`qwen3.5:4b`) |
+| **Awesome Harness Engineering** | Agent Harness Patterns | ❌ Excluded | ✅ Active | Detected autonomous agent execution or eval harness | Maker-checker validation loops, autonomy gates, and eval suites |
+| **Awesome LLM Apps** | Agent Design Catalog | ❌ Excluded | ✅ Active | Detected RAG or multi-agent architecture design | 100+ production agent templates and RAG architectures |
+| **Agent Memory** | Persistent Memory Layer | ❌ Excluded | ✅ Active | Detected cross-session agent memory requirement | 4-tier persistent memory consolidation (BM25, vector, graph) |
+| **OpenViking** | Context Virtual FS | ❌ Excluded | ✅ Active | Detected hierarchical context filesystem requirement | Hierarchical `viking://` virtual filesystem context management |
+| **Mem0** | Adaptive Memory Engine | ❌ Excluded | ✅ Active | Detected user entity and preference memory requirement | Long-term user preference and session entity extraction |
+| **Letta** | Hierarchical Context | ❌ Excluded | ✅ Active | Detected OS-level RAM vs Disk context management | OS-style memory management separating working context from disk |
+| **Rumps** | macOS Desktop UI | ❌ Excluded | ✅ Active | Detected macOS Cocoa Menu Bar companion requirement | Cocoa NSStatusBar wrapper for menu bar companion and status |
+| **Scientific Agent Skills** | Computational Science | ❌ Excluded | ❌ Excluded | Detected RDKit, BioPython, DESeq2, or genomics | RDKit, AutoDock, DESeq2 (specialized scientific research tasks only) |
 
 ---
 
@@ -238,8 +264,8 @@ Whenever a new repository or architectural change is recorded:
 1. Append the repository entry with its explicit `Scope` (`Universal`, `BloodOcean`, `BlackyAgent`, or `Specialized`) to this file (`README.md`).
 2. Commit and push the changes to GitHub:
    ```bash
-   git -C ~/.gemini/references/Repo-Masters add README.md
-   git -C ~/.gemini/references/Repo-Masters commit -m "Update project repository mappings and scopes in memory vault"
+   git -C ~/.gemini/references/Repo-Masters add README.md detect.py
+   git -C ~/.gemini/references/Repo-Masters commit -m "Update project repository mappings and detection engine in memory vault"
    git -C ~/.gemini/references/Repo-Masters push origin main
    ```
 3. Update `~/.gemini/GEMINI.md` and `~/.gemini/references/Repo-Masters/GEMINI.md` to keep local memory and the remote vault synchronized.
@@ -268,4 +294,4 @@ mkdir -Force "$HOME\.gemini\references"; git clone https://github.com/PranavShar
 3. Clones and updates registered reference repositories.
 4. Installs and registers all skills into `~/.gemini/skills/` and `~/.gemini/config/skills/`.
 5. Installs the `graphify` CLI and registers its hooks.
-6. Restores full memory and operational standards in seconds.
+6. Restores full memory, detection scripts, and operational standards in seconds.

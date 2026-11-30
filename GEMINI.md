@@ -53,6 +53,25 @@ Update MEMORY.md whenever meaningful project knowledge changes.
 - Do not claim something was saved unless the file was actually updated.
 - Ask before making destructive changes to existing memory.
 
+# Automatic New Project Detection & Scoping Protocol
+
+Whenever the agent is initialized in a new project workspace or when a new project is created:
+1. **Automated Workspace Inspection**:
+   - Inspect project manifests (`package.json`, `requirements.txt`, `pyproject.toml`, `Cargo.toml`, `go.mod`, etc.) or execute:
+     `python3 ~/.gemini/references/Repo-Masters/detect.py .`
+2. **Domain Classification & Tool Assignment**:
+   - **Full-Stack Web & DBMS** (e.g., BloodOcean, React, Express, MongoDB, Django):
+     - Active: Universal Tools (`unslop`, `Repo-Masters`, `graphify`, `diagram-design`) + `cybersecurity` (web auditing).
+     - Strictly Forbidden: All desktop AI agent, vision, and voice repos (zero bleed-over).
+   - **Autonomous Desktop AI Assistant** (e.g., BlackyAgent, local Ollama, STT/TTS, screen automation):
+     - Active: Universal Tools + Screen Grounding (`OmniParser`, `ShowUI`) + Local Voice (`faster-whisper`, `RealtimeSTT`, `piper`) + Agent Loops (`smolagents`, `browser-use`, `awesome-harness-engineering`, `awesome-llm-apps`) + Context Layers (`agentmemory`, `openviking`, `mem0`, `letta`) + `rumps`.
+   - **Computational Science & Research**:
+     - Active: Universal Tools + `scientific-agent-skills`.
+   - **CLI Tool / Library**:
+     - Active: Universal Tools (`unslop`, `Repo-Masters`, `graphify`, `diagram-design`).
+3. **Auto-Generate Project Memory**:
+   - If `MEMORY.md` does not exist in the project root, automatically initialize it with the detected domain, tech stack, active tools, and forbidden tools.
+
 # Strict Domain & Project Scope Isolation Directive
 
 Repositories, frameworks, and architecture blueprints stored in memory MUST strictly follow project and domain scoping:
@@ -82,7 +101,7 @@ Repositories, frameworks, and architecture blueprints stored in memory MUST stri
 - **Automatic Sync Protocol**:
   1. Whenever a new repository or major framework is added to memory, immediately append its details to `~/.gemini/references/Repo-Masters/README.md`.
   2. Commit and push the update to GitHub:
-     `git -C ~/.gemini/references/Repo-Masters add README.md && git -C ~/.gemini/references/Repo-Masters commit -m "Add <repo> to memory vault" && git -C ~/.gemini/references/Repo-Masters push origin main`
+     `git -C ~/.gemini/references/Repo-Masters add README.md detect.py && git -C ~/.gemini/references/Repo-Masters commit -m "Update project repository mappings and detection engine in memory vault" && git -C ~/.gemini/references/Repo-Masters push origin main`
   3. Ensure `~/.gemini/GEMINI.md` reflects the addition so local memory and the remote vault remain identical.
   4. If local memory or session context is ever lost, inspect `~/.gemini/references/Repo-Masters/README.md` to restore all knowledge.
 
