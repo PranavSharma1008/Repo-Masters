@@ -242,14 +242,27 @@ Whenever a new repository is added to memory:
 
 ---
 
-## 6. Disaster Recovery Protocol
+## 6. Disaster Recovery & New Laptop Setup Protocol
 
-If agent memory or session state is reset:
-1. Pull the latest state:
-   ```bash
-   git -C ~/.gemini/references/Repo-Masters pull origin main
-   ```
-2. Read `~/.gemini/references/Repo-Masters/README.md`.
-3. Check the scope of each repository:
-   - Restore `Global` entries into `~/.gemini/GEMINI.md`.
-   - Restore `Project-Scoped` entries only into their respective project folders.
+If agent memory or session state is reset, or when setting up on a new laptop (macOS, Windows, or Linux):
+
+### 1-Line Setup on New Machine
+Clone this repository and run the automated restore script:
+
+**macOS / Linux:**
+```bash
+mkdir -p ~/.gemini/references && git clone https://github.com/PranavSharma1008/Repo-Masters.git ~/.gemini/references/Repo-Masters && bash ~/.gemini/references/Repo-Masters/restore.sh
+```
+
+**Windows (PowerShell / CMD):**
+```powershell
+mkdir -Force "$HOME\.gemini\references"; git clone https://github.com/PranavSharma1008/Repo-Masters.git "$HOME\.gemini\references\Repo-Masters"; python "$HOME\.gemini\references\Repo-Masters\restore.py"
+```
+
+### What This Automates:
+1. Re-creates `~/.gemini/` directory structure (`references/`, `skills/`, `config/skills/`).
+2. Copies `GEMINI.md` memory directives into `~/.gemini/GEMINI.md`.
+3. Clones and updates all registered reference repositories (`awesome-llm-apps`, `browser-use`, `agentmemory`, `scientific-agent-skills`, `diagram-design`, `cybersecurity-skills`, `awesome-harness-engineering`, `openviking`, `graphify`, `unslop`).
+4. Installs and registers all skills into `~/.gemini/skills/` and `~/.gemini/config/skills/`.
+5. Installs the `graphify` CLI and registers its hooks.
+6. Restores full memory and operational standards in seconds without manually re-adding anything.
