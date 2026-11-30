@@ -242,6 +242,21 @@ The following repositories apply to every project workspace regardless of domain
 
 ---
 
+## 3c. Project-Scoped Repositories: fixKaro
+
+### Project Overview
+- **Name**: fixKaro
+- **Workspace**: `/Users/pranavsharma/Documents/Projects /Pending /fixKaro`
+- **Domain**: Universal AI-Powered Writing & Prompt Optimization Platform across Desktop Applications
+- **Architecture**:
+  1. **Web Dashboard (`web/`)**: React 18, TypeScript, Vite, Tailwind CSS, Lucide icons (hosted on Vercel).
+  2. **Native macOS Companion (`desktop/src-tauri/`)**: Tauri 2, Rust, macOS Accessibility (`ApplicationServices`), CoreGraphics event taps, Menu Bar tray, Loopback HTTP bridge on `127.0.0.1:24108`.
+  3. **Local AI Engine**: Ollama (`qwen3.5:4b`), local inference with `"think": false` and `"keep_alive": "2h"` for sub-2s latency.
+- **Active Tools**: Universal Tools (`Unslop`, `Repo-Masters`, `Graphify`, `Diagram Design`) + `Cybersecurity Skills` (bridge origin security and parameter injection defense).
+- **Zero Bleed-Over**: Excludes autonomous desktop GUI vision agents (OmniParser, ShowUI) and speech models (Faster-Whisper, Piper). Text replacement is focused strictly on user-highlighted text via AXUIElement or synthetic keyboard event taps.
+
+---
+
 ## 4. Specialized Domain Frameworks (Strictly On-Demand)
 
 The following repositories are reserved for dedicated specialized domains and are loaded strictly when the active task requires them:
