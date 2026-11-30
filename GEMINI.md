@@ -1,4 +1,3 @@
-
 # Persistent Memory Instructions
 
 - Remember important project decisions and requirements.
@@ -24,8 +23,6 @@ Use MEMORY.md in each project root to store:
 8. Important instructions
 
 Update MEMORY.md whenever meaningful project knowledge changes.
-
-
 
 # Automatic Conversation Memory
 
@@ -58,13 +55,14 @@ Update MEMORY.md whenever meaningful project knowledge changes.
 
 # Strict Domain & Project Scope Isolation Directive
 
-Repositories, frameworks, and architecture blueprints stored in memory MUST strictly follow domain and workspace scoping:
+Repositories, frameworks, and architecture blueprints stored in memory MUST strictly follow project and domain scoping:
 1. **Workspace Boundary**: When working in any project workspace (e.g., `BloodOcean`, `BlackyAgent`, or other local repositories), ONLY apply repositories, guidelines, and skills that are directly relevant to that specific project and its domain.
-2. **Zero Bleed-Over**: NEVER inject or apply desktop AI agent, screen automation, or voice tools (e.g., `OmniParser`, `faster-whisper`, `smolagents`, `ShowUI`) into unrelated projects such as `BloodOcean` (DBMS / web systems).
-3. **Task-Relevant Activation**: Only load and reference specialized knowledge when the user's active task explicitly calls for that domain (e.g., use `cybersecurity` only during security auditing; use `scientific-skills` only during computational science; use `browser-use` only during dedicated web agent automation; use `awesome-llm-apps` for agent design templates).
-4. **Universal vs Scoped**: The only rules that apply universally across every workspace are writing tone (`unslop`), offsite memory tracking (`Repo-Masters`), and project memory files (`MEMORY.md`). Everything else is strictly project- and task-scoped.
+2. **Zero Agent Bleed-Over into BloodOcean**: BloodOcean is a full-stack MERN web application with zero autonomous AI agents. NEVER inject or apply desktop AI agent, screen automation, or voice tools (e.g., `OmniParser`, `faster-whisper`, `smolagents`, `ShowUI`, `browser-use`, `openviking`) into BloodOcean.
+3. **Agent Scope for BlackyAgent**: BlackyAgent is an autonomous desktop AI assistant. All vision grounding, screen automation, local voice (STT/TTS), and agent harnesses belong strictly to BlackyAgent.
+4. **Task-Relevant Activation**: Only load and reference specialized knowledge when the active task explicitly calls for that domain (e.g., use `cybersecurity` for web/auth auditing in BloodOcean or security audits; use `scientific-skills` only during computational science).
+5. **Universal vs Scoped**: The only tools that apply universally across every workspace are writing tone (`unslop`), offsite memory tracking (`Repo-Masters`), AST codebase navigation (`graphify`), and architecture diagrams (`diagram-design`). Everything else is strictly project- and task-scoped.
 
-# Permanent Global Core Standards
+# 1. Universal Core Standards (Applicable to All Projects)
 
 ## Unslop (Anti-AI Writing System & Agent Skill)
 - **Scope**: `Global` (All projects)
@@ -74,9 +72,10 @@ Repositories, frameworks, and architecture blueprints stored in memory MUST stri
 - **Global Rules for All Projects**:
   1. **Crisp & Human Tone**: Write in active voice, direct single-idea sentences, and concrete terminology without AI cadence or excessive hedging.
   2. **Fact & Constraint Preservation**: Preserve technical accuracy, code, formulas, URLs, parameters, and operational data while stripping out conversational filler.
-  3. **Universal Applicability**: Apply unslop writing principles when drafting documentation, commit messages, PR descriptions, guides, and project responses across every workspace. Reference the rules, presets (`crisp`, `warm`, `expert`, `story`), and contracts from `https://github.com/OPSHARP/unslop`.
+  3. **Universal Applicability**: Apply unslop writing principles when drafting documentation, commit messages, PR descriptions, guides, and project responses across every workspace.
 
 ## Repo-Masters (Central Memory Vault & Repository Registry)
+- **Scope**: `Global` (All projects)
 - **Repository**: https://github.com/PranavSharma1008/Repo-Masters.git
 - **Local Location**: `~/.gemini/references/Repo-Masters`
 - **Core Directive**: Offsite Git-backed persistence for all repositories, frameworks, and agent memory.
@@ -87,85 +86,61 @@ Repositories, frameworks, and architecture blueprints stored in memory MUST stri
   3. Ensure `~/.gemini/GEMINI.md` reflects the addition so local memory and the remote vault remain identical.
   4. If local memory or session context is ever lost, inspect `~/.gemini/references/Repo-Masters/README.md` to restore all knowledge.
 
-# On-Demand Project Frameworks (Activate Strictly When Project Requires)
-
-> [!IMPORTANT]
-> **Dynamic Project-Need Directive**:
-> All tools, agent skills, and reference repositories in this section are used **strictly according to project requirements**.
-> - **If a project or active task requires it**, load and apply the corresponding framework.
-> - **If a project does not require it**, do NOT inject, load, or bleed these tools into unrelated project workspaces.
-
-## 1. Awesome LLM Apps
-- **Role**: 100+ open-source AI agent templates, agent skills, and RAG architectures across models (Claude, Gemini, GPT, DeepSeek, Qwen).
-- **Repository**: https://github.com/Shubhamsaboo/awesome-llm-apps.git
-- **Local Location**: `~/.gemini/references/awesome-llm-apps`
-- **Category**: Reference Catalog & Architecture Templates
-- **Usage Trigger**: Use when designing, benchmarking, or implementing specialized AI agents, multi-agent workflows, or production RAG pipelines.
-
-## 2. Browser Use — A Real Browser for Your Agent
-- **Role**: Your agent opens an actual browser and runs the workflow like a person, clicking, typing, filling forms, and reaching tools that don't ship an API.
-- **Repository**: https://github.com/browser-use/browser-use
-- **Local Location**: `~/.gemini/references/browser-use`
-- **Category**: Web Automation Framework
-- **Usage Trigger**: Activate when a project or task explicitly requires autonomous web browsing, form filling, multi-tab navigation, or UI-driven web automation.
-
-## 3. Agent Memory — Memory that Carries Across Tasks
-- **Role**: Gives your agent persistent memory, so it learns across sessions instead of starting from zero every time.
-- **Repository**: https://github.com/rohitg00/agentmemory
-- **Local Location**: `~/.gemini/references/agentmemory`
-- **Category**: Persistent Memory Layer & MCP Engine
-- **Directives**: 4-tier persistent memory consolidation (working, episodic, semantic, procedural) using hybrid BM25, dense vector search, and knowledge graph traversal.
-- **Usage Trigger**: Activate when a project requires long-term memory across sessions, user preference tracking, lesson capture, or decision journaling. Available skills: `remember`, `recall`, `lesson`, `forget`, `handoff`, `recap`, `memory-discipline`.
-
-## 4. Scientific Agent Skills — Turn an Agent into a Research Assistant
-- **Role**: A library of validated science skills plus scientific databases across biology, chemistry, and medicine, turning a general agent into a genuine research assistant.
-- **Repository**: https://github.com/K-Dense-AI/scientific-agent-skills
-- **Local Location**: `~/.gemini/references/scientific-agent-skills`
-- **Category**: AI Scientist & Computational Research Toolset
-- **Directives**: 170+ validated computational biology, chemistry, genomics, and clinical modeling skills (RDKit, AutoDock, DESeq2, QIIME2, BIDS, Arbor).
-- **Usage Trigger**: Activate only when working on computational biology, chemistry, genomics, clinical modeling, or scientific laboratory workflows. Available skill: `scientific-skills`.
-
-## 5. Diagram Design — Clean Diagrams for Your Agent
-- **Role**: Editorial diagram types built for coding agents, sharp architecture and flow diagrams instead of the default messy ones.
-- **Repository**: https://github.com/cathrynlavery/diagram-design
-- **Local Location**: `~/.gemini/references/diagram-design`
-- **Category**: Editorial Architecture & Technical Visuals
-- **Directives**: Editorial design system for technical diagrams across 52 layout types with sharp 1px hairline borders, 4px grid, and zero drop shadows.
-- **Usage Trigger**: Activate when a project requires generating architecture blueprints, delta designs, sequence diagrams, ER models, or process flows as clean HTML/SVG/PNG visual artifacts. Available skill: `diagram-design`.
-
-## 6. Cybersecurity Skills — Security Workflows for Agents
-- **Role**: A library of structured cybersecurity skills mapped to real frameworks, so your agent can run genuine security workflows.
-- **Name Note**: Despite being called "Anthropic Cybersecurity Skills," this is an independent, community-created project, not an official Anthropic release. It's genuinely useful, just not made by Anthropic.
-- **Repository**: https://github.com/mukul975/Anthropic-Cybersecurity-Skills
-- **Local Location**: `~/.gemini/references/cybersecurity-skills`
-- **Category**: MITRE & NIST Mapped Security Knowledge
-- **Directives**: 818+ cybersecurity skills mapped to MITRE ATT&CK, NIST CSF 2.0, D3FEND, and MITRE ATLAS.
-- **Usage Trigger**: Activate only when conducting security audits, threat modeling, vulnerability assessments, red-team analysis, digital forensics, or compliance checks. Available skill: `cybersecurity`.
-
-## 7. Awesome Harness Engineering — Orchestration Patterns
-- **Role**: A curated collection of tools, patterns, and guides for "harness engineering," the state, context delivery, and feedback loops that make an agent reliable at scale. It's the reference for structuring agents properly.
-- **Repository**: https://github.com/walkinglabs/awesome-harness-engineering
-- **Local Location**: `~/.gemini/references/awesome-harness-engineering`
-- **Category**: Agent Runtime Architecture
-- **Directives**: Architectural blueprints for autonomous agents: maker-checker validation loops, planning-execution isolation, tool permission gates, and eval suites.
-- **Usage Trigger**: Activate when architecting agent execution loops, multi-agent evaluation suites, or autonomy boundaries. Available skill: `harness-engineering`.
-
-## 8. OpenViking — The Context Layer
-- **Role**: Keeps your agent from losing track of what it's doing, a context layer that unifies memory, retrieval, and state so the agent stays grounded across a long task.
-- **Repository**: https://github.com/volcengine/OpenViking
-- **Local Location**: `~/.gemini/references/openviking`
-- **Category**: Context Database & Virtual Filesystem
-- **Directives**: Unified virtual filesystem context paradigm (`viking://`) organizing agent memory, sessions, and skills hierarchically.
-- **Usage Trigger**: Activate when projects require hierarchical context databases, multi-task kanban loops, or unified resource browsing across long tasks. Available skills: `openviking-memory`, `openviking-skills`, `ov-experience-memory`, `ov-kanban`, `ov-resources`.
-
-## 9. Graphify — Codebase Knowledge Graph & Token Saver
-- **Role**: Turn codebases into queryable knowledge graphs to minimize context token usage. Prefer `graphify query`, `graphify path`, `graphify explain` over grepping and dumping raw source files into context. Keep graphs updated via `graphify update .`.
+## Graphify (Codebase Knowledge Graph & Token Saver)
+- **Scope**: `Global` (All projects)
 - **Repository**: https://github.com/Graphify-Labs/graphify.git
 - **Local Location**: `~/.gemini/references/graphify`
 - **Category**: Codebase Knowledge Graph & Token-Saving Assistant Skill
-- **Directives**: Maps codebases, documentation, PDFs, images, and audio into persistent queryable knowledge graphs with god nodes, community detection (Leiden), and explicit/inferred edges. Automatically updates via local AST (`graphify update .`).
-- **Usage Trigger**: Activate when exploring, querying, or analyzing codebases and architecture across projects. Available skill: `graphify` (installed globally in `~/.gemini/skills/graphify` and `~/.gemini/config/skills/graphify`).
+- **Directives**: Maps codebases, documentation, PDFs, and dependencies into persistent queryable knowledge graphs with god nodes, community detection (Leiden), and explicit/inferred edges. Minimizes token consumption: prefer `graphify query`, `graphify path`, and `graphify explain` over grepping and dumping raw source files into context.
 
+## Diagram Design (Clean Technical Visuals)
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/cathrynlavery/diagram-design
+- **Local Location**: `~/.gemini/references/diagram-design`
+- **Category**: Editorial Architecture & Technical Visuals
+- **Directives**: Editorial design system for technical diagrams across 52 layout types (ER data models, system flows, sequence diagrams, deployment architectures) with sharp 1px hairline borders, 4px grid, and zero drop shadows.
 
+# 2. Project-Scoped Repositories: BloodOcean
 
+> [!IMPORTANT]
+> **BloodOcean Domain**: Full-stack MERN web application (Node.js, Express, MongoDB Atlas geospatial 2dsphere indexing, React 18, Tailwind CSS, Leaflet maps, Socket.io).
+> **Zero Agent Bleed-Over**: BloodOcean has NO autonomous AI agents, NO voice models, and NO screen automation. Never load or suggest agent tools (OmniParser, Faster-Whisper, Smolagents, Browser-Use, OpenViking, Letta, Mem0, AgentMemory) in BloodOcean.
 
+### Applicable Repositories for BloodOcean
+1. **Cybersecurity Skills**: https://github.com/mukul975/Anthropic-Cybersecurity-Skills
+   - Web application security auditing: JWT validation, bcryptjs password protection, rate-limiting verification, OWASP Top 10 mitigation, NoSQL injection defense, and donor PII confidentiality.
+2. **Diagram Design**: https://github.com/cathrynlavery/diagram-design
+   - ER database models (User, Donor, Blood Request schemas), Leaflet geolocation query flows, and Socket.io event sequence charts.
+3. **Graphify**: https://github.com/Graphify-Labs/graphify.git
+   - AST dependency tracing across Express routes, Mongoose models, and React components.
+4. **Unslop**: https://github.com/OPSHARP/unslop
+   - Crisp API documentation and clean commit hygiene.
+
+# 3. Project-Scoped Repositories: BlackyAgent
+
+> [!NOTE]
+> BlackyAgent is an autonomous desktop AI assistant (macOS native `Blacky` and Windows native `sat_blacky`). The agent ecosystem belongs strictly to BlackyAgent.
+
+### Applicable Repositories for BlackyAgent
+- **Blacky (macOS)**: https://github.com/PranavSharma1008/Blacky.git
+- **sat_blacky (Windows)**: https://github.com/PranavSharma1008/sat_blacky.git
+- **Microsoft OmniParser**: https://github.com/microsoft/OmniParser (GUI bounding box parsing)
+- **ShowLab ShowUI**: https://github.com/ShowLab/ShowUI (UI vision-language model)
+- **Anthropic Computer-Use Demo**: https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo (OS action loops)
+- **Browser-Use**: https://github.com/browser-use/browser-use (Web automation agent)
+- **SYSTRAN Faster-Whisper**: https://github.com/SYSTRAN/faster-whisper (Local Apple Silicon STT)
+- **RealtimeSTT**: https://github.com/KoljaB/RealtimeSTT (Streaming voice with VAD)
+- **Rhasspy Piper**: https://github.com/rhasspy/piper (Local neural TTS)
+- **HuggingFace Smolagents**: https://github.com/huggingface/smolagents (Code-as-action loop for local LLMs)
+- **Awesome Harness Engineering**: https://github.com/walkinglabs/awesome-harness-engineering (Agent execution harnesses)
+- **Awesome LLM Apps**: https://github.com/Shubhamsaboo/awesome-llm-apps.git (Agent design templates & RAG)
+- **Agent Memory**: https://github.com/rohitg00/agentmemory (4-tier persistent memory)
+- **OpenViking**: https://github.com/volcengine/OpenViking (Virtual filesystem context layer)
+- **Mem0**: https://github.com/mem0ai/mem0 (Adaptive user entity memory)
+- **Letta**: https://github.com/letta-ai/letta (OS-style memory hierarchy)
+- **Rumps**: https://github.com/jpscaletti/rumps (macOS Cocoa Menu Bar wrapper)
+
+# 4. Specialized Domain Frameworks (Strictly On-Demand)
+
+- **Scientific Agent Skills**: https://github.com/K-Dense-AI/scientific-agent-skills
+  - 170+ computational biology, chemistry, and genomics skills (RDKit, AutoDock, DESeq2). Activated strictly during scientific research tasks. Excluded from BloodOcean and BlackyAgent.

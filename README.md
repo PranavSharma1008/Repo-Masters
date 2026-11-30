@@ -1,10 +1,42 @@
 # Repo-Masters: Agent Memory Vault & Repository Registry
 
-Centralized offsite registry of all repositories, frameworks, and architecture standards stored across agent sessions. Repositories are strictly partitioned into **Global** (universal standards) and **Project-Scoped** (isolated to specific projects) to prevent context pollution and memory leaks across unrelated codebases.
+Centralized offsite registry of all repositories, frameworks, and architecture standards. Repositories are strictly partitioned into **Universal Tools** (usable across every project) and **Project-Scoped Tools** (mapped strictly to the architecture of each individual project).
 
 ---
 
-## 1. Global Core Standards (Universal across all projects)
+## Project-to-Repository Mapping Matrix
+
+| Repository / Tool | Category / Domain | BloodOcean (MERN Web) | BlackyAgent (Desktop AI) | Core Function |
+| :--- | :--- | :---: | :---: | :--- |
+| **Unslop** | Universal Writing Standard | ✅ Active | ✅ Active | Eliminates AI writing patterns, corporate filler, and conversational fluff |
+| **Repo-Masters** | Universal Vault & Registry | ✅ Active | ✅ Active | Central Git-backed persistence for repositories, rules, and recovery scripts |
+| **Graphify** | Universal Code Analysis | ✅ Active | ✅ Active | AST codebase knowledge graph; queries structure to minimize context tokens |
+| **Diagram Design** | Universal Architecture | ✅ Active | ✅ Active | 52 editorial layout types for ER models, flowcharts, and system designs |
+| **Cybersecurity Skills** | Web Security & Auditing | ✅ Active | ⚙️ On-Demand | Web security audits, JWT hardening, OWASP protection, rate-limiting checks |
+| **Blacky / BlackyAgent** | Core Project (macOS) | ❌ Excluded | ✅ Core | macOS native desktop assistant with local Ollama and push-to-talk |
+| **sat_blacky** | Core Project (Windows) | ❌ Excluded | ✅ Core | Windows native assistant with MCQ solver, WhatsApp, and Ollama tool calls |
+| **OmniParser** | Screen Vision Grounding | ❌ Excluded | ✅ Active | Screen bounding-box parser for UI icons and text coordinates |
+| **ShowUI** | GUI Vision-Language Model | ❌ Excluded | ✅ Active | Vision-language model for desktop UI grounding and click navigation |
+| **Computer-Use Demo** | OS Action Execution | ❌ Excluded | ✅ Active | Reference patterns for mouse/keyboard loops and execution safety gates |
+| **Browser-Use** | Web Automation Agent | ❌ Excluded | ✅ Active | Autonomous browser agent for DOM pruning and coordinate clicking |
+| **Faster-Whisper** | Local Audio / STT | ❌ Excluded | ✅ Active | Fast local Speech-to-Text on Apple Silicon M2 via CTranslate2 |
+| **RealtimeSTT** | Local Audio / STT | ❌ Excluded | ✅ Active | Low-latency voice streaming with Voice Activity Detection (VAD) |
+| **Piper** | Local Speech / TTS | ❌ Excluded | ✅ Active | Fast local neural speech synthesis with zero cloud latency |
+| **Smolagents** | Code-as-Action Agent | ❌ Excluded | ✅ Active | Python execution tool loop optimized for small local LLMs (`qwen3.5:4b`) |
+| **Awesome Harness Engineering** | Agent Harness Patterns | ❌ Excluded | ✅ Active | Maker-checker validation loops, autonomy gates, and eval suites |
+| **Awesome LLM Apps** | Agent Design Catalog | ❌ Excluded | ✅ Active | 100+ production agent templates and RAG architectures |
+| **Agent Memory** | Persistent Memory Layer | ❌ Excluded | ✅ Active | 4-tier persistent memory consolidation (BM25, vector, graph) |
+| **OpenViking** | Context Virtual FS | ❌ Excluded | ✅ Active | Hierarchical `viking://` virtual filesystem context management |
+| **Mem0** | Adaptive Memory Engine | ❌ Excluded | ✅ Active | Long-term user preference and session entity extraction |
+| **Letta** | Hierarchical Context | ❌ Excluded | ✅ Active | OS-style memory management separating working context from disk |
+| **Rumps** | macOS Desktop UI | ❌ Excluded | ✅ Active | Cocoa NSStatusBar wrapper for menu bar companion and status |
+| **Scientific Agent Skills** | Computational Science | ❌ Excluded | ❌ Excluded | RDKit, AutoDock, DESeq2 (specialized scientific research tasks only) |
+
+---
+
+## 1. Universal Tools (Usable Across All Projects)
+
+The following repositories apply to every project workspace regardless of domain, architecture, or programming language:
 
 ### Unslop
 - **Scope**: `Global` (All projects)
@@ -15,6 +47,7 @@ Centralized offsite registry of all repositories, frameworks, and architecture s
   - Direct, active voice; single-idea sentences.
   - Zero conversational filler, sycophancy, or AI clichés (*delve*, *tapestry*, *testament*, *landscape*, *crucial*, *furthermore*, *pivotal*, *robust*, *foster*, *leverage*).
   - Exact preservation of code, parameters, URLs, and operational constraints.
+  - Apply across all commit messages, PR descriptions, documentation, and agent responses.
 
 ### Repo-Masters
 - **Scope**: `Global` (All projects)
@@ -22,187 +55,151 @@ Centralized offsite registry of all repositories, frameworks, and architecture s
 - **Local Location**: `~/.gemini/references/Repo-Masters`
 - **Category**: Central Memory Vault & Registry
 - **Directives**:
-  - Stores all registered repositories and core instructions offsite on GitHub.
-  - Keeps agent memory resilient against local data loss or session resets.
-  - Automatically commits and pushes new entries whenever added.
+  - Stores all registered repositories, scoping rules, and memory directives offsite on GitHub.
+  - Protects agent configuration against local machine resets or session wipes.
+  - Automatically syncs whenever a new repository or architectural change is recorded.
 
----
+### Graphify
+- **Scope**: `Global` (All projects)
+- **Repository**: https://github.com/Graphify-Labs/graphify.git
+- **Local Location**: `~/.gemini/references/graphify`
+- **Category**: Codebase Knowledge Graph & Token Saver
+- **Directives**:
+  - Maps codebases, documentation, and dependencies into persistent queryable knowledge graphs using local AST analysis.
+  - Minimizes token consumption: prefer `graphify query`, `graphify path`, and `graphify explain` over grepping and dumping raw source files into context.
+  - Works on any codebase structure (JavaScript/Node.js, React, Python, Markdown).
 
-## 2. On-Demand Project Frameworks (Activate Strictly When Project Requires)
-
-> [!IMPORTANT]
-> **Dynamic Project-Need Directive**:
-> All tools, agent skills, and reference repositories in this section are used **strictly according to project requirements**.
-> - **If a project or active task requires it**, load and apply the corresponding framework.
-> - **If a project does not require it**, do NOT inject, load, or bleed these tools into unrelated project workspaces.
-
-### 1. Awesome LLM Apps
-- **Role**: 100+ open-source AI agent templates, agent skills, and RAG architectures across models (Claude, Gemini, GPT, DeepSeek, Qwen).
-- **Repository**: https://github.com/Shubhamsaboo/awesome-llm-apps.git
-- **Local Location**: `~/.gemini/references/awesome-llm-apps`
-- **Category**: Reference Catalog & Architecture Templates
-- **Usage Trigger**: Use when designing, benchmarking, or implementing specialized AI agents, multi-agent workflows, or production RAG pipelines.
-
-### 2. Browser Use — A Real Browser for Your Agent
-- **Role**: Your agent opens an actual browser and runs the workflow like a person, clicking, typing, filling forms, and reaching tools that don't ship an API.
-- **Repository**: https://github.com/browser-use/browser-use
-- **Local Location**: `~/.gemini/references/browser-use`
-- **Category**: Web Automation Framework
-- **Usage Trigger**: Activate when a project or task explicitly requires autonomous web browsing, form filling, multi-tab navigation, or UI-driven web automation.
-
-### 3. Agent Memory — Memory that Carries Across Tasks
-- **Role**: Gives your agent persistent memory, so it learns across sessions instead of starting from zero every time.
-- **Repository**: https://github.com/rohitg00/agentmemory
-- **Local Location**: `~/.gemini/references/agentmemory`
-- **Category**: Persistent Memory Layer & MCP Engine
-- **Directives**: 4-tier persistent memory consolidation (working, episodic, semantic, procedural) using hybrid BM25, dense vector search, and knowledge graph traversal.
-- **Usage Trigger**: Activate when a project requires long-term memory across sessions, user preference tracking, lesson capture, or decision journaling. Available skills: `remember`, `recall`, `lesson`, `forget`, `handoff`, `recap`, `memory-discipline`.
-
-### 4. Scientific Agent Skills — Turn an Agent into a Research Assistant
-- **Role**: A library of validated science skills plus scientific databases across biology, chemistry, and medicine, turning a general agent into a genuine research assistant.
-- **Repository**: https://github.com/K-Dense-AI/scientific-agent-skills
-- **Local Location**: `~/.gemini/references/scientific-agent-skills`
-- **Category**: AI Scientist & Computational Research Toolset
-- **Directives**: 170+ validated computational biology, chemistry, genomics, and clinical modeling skills (RDKit, AutoDock, DESeq2, QIIME2, BIDS, Arbor).
-- **Usage Trigger**: Activate only when working on computational biology, chemistry, genomics, clinical modeling, or scientific laboratory workflows. Available skill: `scientific-skills`.
-
-### 5. Diagram Design — Clean Diagrams for Your Agent
-- **Role**: Editorial diagram types built for coding agents, sharp architecture and flow diagrams instead of the default messy ones.
+### Diagram Design
+- **Scope**: `Global` (All projects)
 - **Repository**: https://github.com/cathrynlavery/diagram-design
 - **Local Location**: `~/.gemini/references/diagram-design`
 - **Category**: Editorial Architecture & Technical Visuals
-- **Directives**: Editorial design system for technical diagrams across 52 layout types with sharp 1px hairline borders, 4px grid, and zero drop shadows.
-- **Usage Trigger**: Activate when a project requires generating architecture blueprints, delta designs, sequence diagrams, ER models, or process flows as clean HTML/SVG/PNG visual artifacts. Available skill: `diagram-design`.
+- **Directives**:
+  - Generates technical diagrams across 52 layout types (ER data models, system flows, sequence diagrams, deployment architectures).
+  - Clean editorial design with sharp 1px hairline borders, 4px grid, and zero drop shadows.
+  - Outputs HTML, SVG, and PNG artifacts.
 
-### 6. Cybersecurity Skills — Security Workflows for Agents
-- **Role**: A library of structured cybersecurity skills mapped to real frameworks, so your agent can run genuine security workflows.
-- **Name Note**: Despite being called "Anthropic Cybersecurity Skills," this is an independent, community-created project, not an official Anthropic release. It's genuinely useful, just not made by Anthropic.
+---
+
+## 2. Project-Scoped Repositories: BloodOcean
+
+### Project Overview
+- **Name**: BloodOcean (Blood Donation Finder)
+- **Workspace**: `/Users/pranavsharma/Documents/Projects /Done/BloodOcean`
+- **Domain**: Full-Stack MERN Web Application & Geospatial Database System
+- **Purpose**: Connects blood donors with recipients in emergency transfusion situations using real-time geolocation matching.
+- **Tech Stack**:
+  - **Frontend**: React 18, Vite, Tailwind CSS, Leaflet / React-Leaflet, Framer Motion, GSAP, Lucide React, Socket.io client.
+  - **Backend**: Node.js, Express.js, MongoDB Atlas (GeoJSON Point & 2dsphere indexing for `$nearSphere` radius search), Socket.io, JWT, bcryptjs, Helmet, Express-rate-limit, HPP, Nodemailer, Jest.
+
+### Applicable Repositories & Tools for BloodOcean
+
+#### 1. Cybersecurity Skills
+- **Scope**: `BloodOcean` (Security Audits & Hardening) / `Specialized`
 - **Repository**: https://github.com/mukul975/Anthropic-Cybersecurity-Skills
 - **Local Location**: `~/.gemini/references/cybersecurity-skills`
-- **Category**: MITRE & NIST Mapped Security Knowledge
-- **Directives**: 818+ cybersecurity skills mapped to MITRE ATT&CK, NIST CSF 2.0, D3FEND, and MITRE ATLAS.
-- **Usage Trigger**: Activate only when conducting security audits, threat modeling, vulnerability assessments, red-team analysis, digital forensics, or compliance checks. Available skill: `cybersecurity`.
+- **Category**: Web Application Security & Compliance
+- **Application to BloodOcean**:
+  - Audit JWT authentication, session handling, and bcrypt password hashing.
+  - Validate Express rate-limiting, Helmet headers, CORS policies, and HTTP parameter pollution (HPP).
+  - Verify MongoDB query sanitation to prevent NoSQL injection.
+  - Ensure emergency donor contact details and PII adhere to health data privacy best practices.
 
-### 7. Awesome Harness Engineering — Orchestration Patterns
-- **Role**: A curated collection of tools, patterns, and guides for "harness engineering," the state, context delivery, and feedback loops that make an agent reliable at scale. It's the reference for structuring agents properly.
-- **Repository**: https://github.com/walkinglabs/awesome-harness-engineering
-- **Local Location**: `~/.gemini/references/awesome-harness-engineering`
-- **Category**: Agent Runtime Architecture
-- **Directives**: Architectural blueprints for autonomous agents: maker-checker validation loops, planning-execution isolation, tool permission gates, and eval suites.
-- **Usage Trigger**: Activate when architecting agent execution loops, multi-agent evaluation suites, or autonomy boundaries. Available skill: `harness-engineering`.
+#### 2. Diagram Design
+- **Scope**: `Global` (Applied to BloodOcean)
+- **Repository**: https://github.com/cathrynlavery/diagram-design
+- **Application to BloodOcean**:
+  - Generate Entity-Relationship (ER) models for User, Donor, and Blood Request schemas.
+  - Map geospatial query flows (`$nearSphere` radius execution) and Leaflet map rendering pipelines.
+  - Document Socket.io event sequence diagrams (real-time transfusion requests, donor notifications).
 
-### 8. OpenViking — The Context Layer
-- **Role**: Keeps your agent from losing track of what it's doing, a context layer that unifies memory, retrieval, and state so the agent stays grounded across a long task.
-- **Repository**: https://github.com/volcengine/OpenViking
-- **Local Location**: `~/.gemini/references/openviking`
-- **Category**: Context Database & Virtual Filesystem
-- **Directives**: Unified virtual filesystem context paradigm (`viking://`) organizing agent memory, sessions, and skills hierarchically.
-- **Usage Trigger**: Activate when projects require hierarchical context databases, multi-task kanban loops, or unified resource browsing across long tasks. Available skills: `openviking-memory`, `openviking-skills`, `ov-experience-memory`, `ov-kanban`, `ov-resources`.
-
-### 9. Graphify — Codebase Knowledge Graph & Token Saver
-- **Role**: Turn codebases into queryable knowledge graphs to minimize context token usage. Prefer `graphify query`, `graphify path`, `graphify explain` over grepping and dumping raw source files into context.
+#### 3. Graphify
+- **Scope**: `Global` (Applied to BloodOcean)
 - **Repository**: https://github.com/Graphify-Labs/graphify.git
-- **Local Location**: `~/.gemini/references/graphify`
-- **Category**: Codebase Knowledge Graph & Token-Saving Assistant Skill
-- **Directives**: Maps codebases, documentation, PDFs, images, and audio into persistent queryable knowledge graphs with god nodes, community detection (Leiden), and explicit/inferred edges. Automatically updates via local AST (`graphify update .`).
-- **Usage Trigger**: Activate when exploring, querying, or analyzing codebases and architecture across projects. Available skill: `graphify`.
+- **Application to BloodOcean**:
+  - Trace end-to-end dependencies between Express controller routes, Mongoose models, and React front-end components without token-heavy file dumps.
+
+#### 4. Unslop
+- **Scope**: `Global` (Applied to BloodOcean)
+- **Repository**: https://github.com/OPSHARP/unslop
+- **Application to BloodOcean**:
+  - Maintain crisp, human-readable API documentation, deployment guides, and error messaging.
+
+### Strict Negative Directive: Zero Agent Bleed-Over for BloodOcean
+
+> [!IMPORTANT]
+> **No Agent Frameworks in BloodOcean**:
+> BloodOcean is a standard web application. It contains **no autonomous AI agents, no desktop automation, no computer-use loops, and no speech synthesis**.
+>
+> The following repositories have **zero utility in BloodOcean** and are **strictly forbidden** from being loaded, referenced, or applied during BloodOcean work:
+> - **Screen / Vision Automation**: OmniParser, ShowUI, Computer-Use Demo, Browser-Use.
+> - **Audio / Voice Processing**: Faster-Whisper, RealtimeSTT, Piper.
+> - **Agent Harnesses & Frameworks**: Smolagents, Awesome-Harness-Engineering, Awesome-LLM-Apps, OpenViking, Mem0, Letta, Agent Memory.
 
 ---
 
 ## 3. Project-Scoped Repositories: BlackyAgent
 
-> [!NOTE]
-> The following repositories are scoped strictly to **BlackyAgent** (`/Users/pranavsharma/Documents/Projects /Pending /BlackyAgent`). They are ignored when working on unrelated workspaces (e.g. Blood Ocean, web apps, or backend services).
+### Project Overview
+- **Name**: Blacky / BlackyAgent (macOS Native) & sat_blacky (Windows Native)
+- **Workspace (macOS)**: `/Users/pranavsharma/Documents/Projects /Pending /BlackyAgent`
+- **Workspace (Windows)**: `D:\sat_blacky-main\sat_blacky-main`
+- **Domain**: Autonomous Desktop AI Assistant System
+- **Purpose**: Local-first autonomous assistant operating via push-to-talk voice, local Ollama models, desktop screen grounding, GUI automation, and persistent memory.
 
-### Blacky / BlackyAgent (Core Project)
-- **Scope**: `BlackyAgent`
-- **Repository**: https://github.com/PranavSharma1008/Blacky.git
-- **Local Location**: `/Users/pranavsharma/Documents/Projects /Pending /BlackyAgent`
-- **Category**: Desktop Assistant (macOS Native)
-- **Directives**: Dedicated strictly to macOS. Option/Fn push-to-talk voice, local Ollama function calling, deterministic fast-path routing, and compact floating companion window.
+### Applicable Repositories (The Agent Ecosystem)
 
-### sat_blacky (Windows Native BlackyAgent)
-- **Scope**: `BlackyAgent`
-- **Repository**: https://github.com/PranavSharma1008/sat_blacky.git
-- **Local Location**: `D:\sat_blacky-main\sat_blacky-main`
-- **Category**: Desktop Assistant (Windows Native)
-- **Directives**: Windows native autonomous desktop assistant with Alt push-to-talk voice, local Ollama function calling (VRAM-aware `qwen2.5:3b`/`qwen3.5:4b`), Screen Companion mode, autonomous MCQ solver (full completion mode), and WhatsApp automation.
+#### Core Project Repositories
+- **Blacky / BlackyAgent**: https://github.com/PranavSharma1008/Blacky.git
+  - macOS native desktop assistant with Fn/Option push-to-talk voice, local Ollama function calling, deterministic fast-path routing, and compact floating companion window.
+- **sat_blacky**: https://github.com/PranavSharma1008/sat_blacky.git
+  - Windows native assistant with Alt push-to-talk voice, VRAM-aware Ollama function calling (`qwen2.5:3b`/`qwen3.5:4b`), Screen Companion mode, autonomous MCQ solver, and WhatsApp automation.
 
-### Browser-Use
-- **Scope**: `BlackyAgent` (Web Automation Subsystem)
-- **Repository**: https://github.com/browser-use/browser-use
-- **Local Location**: `~/.gemini/references/browser-use`
-- **Category**: Web Automation Framework
-- **Directives**: Primary benchmark for autonomous web interactions, DOM pruning, coordinate clicking, and visual element grounding.
+#### Screen Grounding, Vision & GUI Automation
+- **Microsoft OmniParser**: https://github.com/microsoft/OmniParser
+  - Parses desktop/UI screenshots into structured bounding boxes with semantic icon and text labels. Eliminates manual coordinate guessing.
+- **ShowLab ShowUI**: https://github.com/ShowLab/ShowUI
+  - Vision-language model trained for desktop UI grounding and click navigation.
+- **Anthropic Computer-Use Demo**: https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo
+  - Reference implementation for coordinate clicking, keyboard typing, screenshot capture loops, click recovery, and safety gating.
+- **Browser-Use**: https://github.com/browser-use/browser-use
+  - Autonomous web browser agent for DOM pruning, coordinate clicking, and multi-step web task execution.
 
-### Microsoft OmniParser
-- **Scope**: `BlackyAgent` (Screen Grounding & Vision Automation)
-- **Repository**: https://github.com/microsoft/OmniParser
-- **Category**: GUI Screen Parser & Grounding Engine
-- **Directives**: Parses desktop/UI screenshots into structured bounding boxes with semantic icon and text labels. Eliminates manual OCR coordinate guessing for WhatsApp and web desktop automation.
+#### Local Speech & Audio Processing (Zero Cloud Latency)
+- **SYSTRAN Faster-Whisper**: https://github.com/SYSTRAN/faster-whisper
+  - 100% local, low-latency Speech-to-Text on Apple Silicon M2 via CTranslate2.
+- **RealtimeSTT**: https://github.com/KoljaB/RealtimeSTT
+  - Zero-delay push-to-talk audio streaming with automatic Voice Activity Detection (VAD).
+- **Rhasspy Piper**: https://github.com/rhasspy/piper
+  - High-performance local neural speech synthesis running in real time on CPU/GPU.
 
-### ShowLab ShowUI
-- **Scope**: `BlackyAgent` (Screen Grounding & Vision Automation)
-- **Repository**: https://github.com/ShowLab/ShowUI
-- **Category**: Desktop GUI Vision-Language Model
-- **Directives**: Vision-language architecture trained specifically for desktop UI grounding and click navigation, optimized for desktop layouts.
+#### Agent Runtime, Tool Execution & Orchestration
+- **HuggingFace Smolagents**: https://github.com/huggingface/smolagents
+  - Minimalist Python code-as-action agent framework. Prevents small local models (`qwen3.5:4b`) from hallucinating JSON schemas.
+- **Awesome Harness Engineering**: https://github.com/walkinglabs/awesome-harness-engineering
+  - Architectural blueprints for agent harnesses: maker-checker validation loops, planning-execution isolation, and autonomy boundaries.
+- **Awesome LLM Apps**: https://github.com/Shubhamsaboo/awesome-llm-apps.git
+  - 100+ production agent templates and RAG architectures for benchmarking and reference.
 
-### Faster-Whisper
-- **Scope**: `BlackyAgent` (Local Voice - Speech-to-Text)
-- **Repository**: https://github.com/SYSTRAN/faster-whisper
-- **Category**: Fast Local STT (CTranslate2)
-- **Directives**: 100% local, low-latency Speech-to-Text on Apple Silicon M2. Replaces cloud speech APIs and handles Indian English accents accurately.
+#### Agent Memory & Context Storage
+- **Agent Memory**: https://github.com/rohitg00/agentmemory
+  - 4-tier persistent memory consolidation (working, episodic, semantic, procedural) using hybrid BM25, dense vector search, and knowledge graph traversal.
+- **OpenViking**: https://github.com/volcengine/OpenViking
+  - Context layer organizing memory, sessions, and skills hierarchically under a unified virtual filesystem (`viking://`).
+- **Mem0**: https://github.com/mem0ai/mem0
+  - Adaptive long-term memory engine extracting user preferences, session outcomes, and entities.
+- **Letta**: https://github.com/letta-ai/letta
+  - OS-style memory hierarchy partitioning working context (RAM) from archival storage (Disk).
 
-### RealtimeSTT
-- **Scope**: `BlackyAgent` (Local Voice - Speech-to-Text)
-- **Repository**: https://github.com/KoljaB/RealtimeSTT
-- **Category**: Real-time STT with Voice Activity Detection (VAD)
-- **Directives**: Zero-delay push-to-talk audio streaming for Fn/Option walkie-talkie mode with automatic voice activity boundary detection.
-
-### Piper
-- **Scope**: `BlackyAgent` (Local Voice - Text-to-Speech)
-- **Repository**: https://github.com/rhasspy/piper
-- **Category**: Fast Local Neural TTS Engine
-- **Directives**: High-performance local neural speech synthesis with natural voices running in real time on Mac CPU/GPU with near-zero latency.
-
-### Smolagents
-- **Scope**: `BlackyAgent` (Agent Runtime & Tool Execution)
-- **Repository**: https://github.com/huggingface/smolagents
-- **Category**: Minimalist Code-as-Action Agent Framework
-- **Directives**: Replaces heavy JSON tool schemas with direct Python tool execution loops, preventing small local models (`qwen3.5:4b`) from hallucinating or choking on context windows.
-
-### Anthropic Computer-Use Demo
-- **Scope**: `BlackyAgent` (Desktop Action Loops)
-- **Repository**: https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo
-- **Category**: OS Action Loop & Safety Reference
-- **Directives**: Reference patterns for coordinate clicking, keyboard typing, screenshot capture loops, click recovery, and safety gating.
-
-### Rumps
-- **Scope**: `BlackyAgent` (macOS Native Controls)
-- **Repository**: https://github.com/jpscaletti/rumps
-- **Category**: macOS Status Bar Python Wrapper (Cocoa NSStatusBar)
-- **Directives**: Clean Python patterns for macOS Menu Bar status icons, menu actions, floating companions, and background daemons.
-
-### Mem0
-- **Scope**: `BlackyAgent` (Persistent Memory Layer)
-- **Repository**: https://github.com/mem0ai/mem0
-- **Category**: Adaptive Long-Term Memory Engine
-- **Directives**: Memory layer extracting user preferences, past session outcomes, and facts across days with local SQLite/embeddings.
-
-### Letta
-- **Scope**: `BlackyAgent` (Hierarchical Memory Architecture)
-- **Repository**: https://github.com/letta-ai/letta
-- **Category**: OS-Style Memory & Context Management
-- **Directives**: Hierarchical memory management partitioning working context (RAM) from archival storage (Disk) to prevent small context overflow.
+#### Desktop UI Integration
+- **Rumps**: https://github.com/jpscaletti/rumps
+  - macOS Cocoa NSStatusBar Python wrapper for Menu Bar status icons, companion actions, and background daemon controls.
 
 ---
 
 ## 3b. BlackyAgent — Mandatory Development Rules
 
-> [!IMPORTANT]
-> These rules apply to **every development task on BlackyAgent** in every session, without exception.
-
-1. **Inspect before modifying** — Always read the actual existing source code before making any change.
+1. **Inspect before modifying** — Read the actual existing source code before making any change.
 2. **Reuse, never duplicate** — Use existing modules and functions. Never create parallel implementations of the same logic.
 3. **Preserve working functionality** — Do not remove or disable anything currently working.
 4. **No full rewrites** — Never replace the entire project or a module with a simplified stub or skeleton.
@@ -219,50 +216,56 @@ Centralized offsite registry of all repositories, frameworks, and architecture s
 
 ---
 
-## 4. Project-Scoped Repositories: BloodOcean
+## 4. Specialized Domain Frameworks (Strictly On-Demand)
 
-> [!IMPORTANT]
-> **Strict Domain Isolation**: When active in **BloodOcean** (or any non-agent / database / web app project), all BlackyAgent, GUI automation, voice, and agent action loop repositories are **strictly deactivated and forbidden**. Only repositories relevant to BloodOcean's domain (e.g. DBMS, database schemas, web endpoints) are to be used.
+The following repositories are reserved for dedicated specialized domains and are loaded strictly when the active task requires them:
 
-*(No external repositories registered for BloodOcean yet. Repositories added for BloodOcean will be tagged with `Scope: BloodOcean`).*
+### Scientific Agent Skills
+- **Scope**: `Specialized Domain` (Computational Research)
+- **Repository**: https://github.com/K-Dense-AI/scientific-agent-skills
+- **Local Location**: `~/.gemini/references/scientific-agent-skills`
+- **Category**: AI Scientist & Computational Research Toolset
+- **Directives**:
+  - 170+ validated computational biology, chemistry, genomics, and clinical modeling skills (RDKit, AutoDock, DESeq2, QIIME2, BIDS, Arbor).
+  - Activated only during bioinformatics, molecular modeling, or clinical research workflows.
+  - Excluded from both standard web development (BloodOcean) and desktop agent tasks (BlackyAgent).
 
 ---
 
 ## 5. Automated Sync Protocol
 
-Whenever a new repository is added to memory:
-1. Append the repository entry with its explicit `Scope` (`Global` or specific project name) to this file (`README.md`).
-2. Commit and push the changes:
+Whenever a new repository or architectural change is recorded:
+1. Append the repository entry with its explicit `Scope` (`Universal`, `BloodOcean`, `BlackyAgent`, or `Specialized`) to this file (`README.md`).
+2. Commit and push the changes to GitHub:
    ```bash
    git -C ~/.gemini/references/Repo-Masters add README.md
-   git -C ~/.gemini/references/Repo-Masters commit -m "Add <repo-name> (Scope: <scope>) to memory vault"
+   git -C ~/.gemini/references/Repo-Masters commit -m "Update project repository mappings and scopes in memory vault"
    git -C ~/.gemini/references/Repo-Masters push origin main
    ```
-3. Update the relevant project's `GEMINI.md` or `MEMORY.md` if scoped, or `~/.gemini/GEMINI.md` if global.
+3. Update `~/.gemini/GEMINI.md` and `~/.gemini/references/Repo-Masters/GEMINI.md` to keep local memory and the remote vault synchronized.
 
 ---
 
-## 6. Disaster Recovery & New Laptop Setup Protocol
+## 6. Disaster Recovery & Machine Setup Protocol
 
-If agent memory or session state is reset, or when setting up on a new laptop (macOS, Windows, or Linux):
+To restore full agent memory, rules, skills, and registered reference repositories on any machine (macOS, Linux, or Windows):
 
-### 1-Line Setup on New Machine
-Clone this repository and run the automated restore script:
+### 1-Line Setup
 
 **macOS / Linux:**
 ```bash
 mkdir -p ~/.gemini/references && git clone https://github.com/PranavSharma1008/Repo-Masters.git ~/.gemini/references/Repo-Masters && bash ~/.gemini/references/Repo-Masters/restore.sh
 ```
 
-**Windows (PowerShell / CMD):**
+**Windows (PowerShell):**
 ```powershell
 mkdir -Force "$HOME\.gemini\references"; git clone https://github.com/PranavSharma1008/Repo-Masters.git "$HOME\.gemini\references\Repo-Masters"; python "$HOME\.gemini\references\Repo-Masters\restore.py"
 ```
 
 ### What This Automates:
 1. Re-creates `~/.gemini/` directory structure (`references/`, `skills/`, `config/skills/`).
-2. Copies `GEMINI.md` memory directives into `~/.gemini/GEMINI.md`.
-3. Clones and updates all registered reference repositories (`awesome-llm-apps`, `browser-use`, `agentmemory`, `scientific-agent-skills`, `diagram-design`, `cybersecurity-skills`, `awesome-harness-engineering`, `openviking`, `graphify`, `unslop`).
+2. Restores `GEMINI.md` memory directives into `~/.gemini/GEMINI.md`.
+3. Clones and updates registered reference repositories.
 4. Installs and registers all skills into `~/.gemini/skills/` and `~/.gemini/config/skills/`.
 5. Installs the `graphify` CLI and registers its hooks.
-6. Restores full memory and operational standards in seconds without manually re-adding anything.
+6. Restores full memory and operational standards in seconds.
